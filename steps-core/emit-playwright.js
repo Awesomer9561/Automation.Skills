@@ -67,6 +67,11 @@ function opLines(op, page, apps) {
         case 'waitLoad': return [`await ${page}.waitForLoadState('${op.state}', { timeout: ${op.timeout} });`];
         case 'waitUrl': return [`await ${page}.waitForURL(${regex(op.regex)}, { timeout: ${op.timeout} });`];
         case 'sleep': return [`await ${page}.waitForTimeout(${op.ms});`];
+        case 'screenshot': {
+            const safe = (op.name || '').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
+            const file = safe ? quote(`test-results/screenshots/${safe}.png`) : '`test-results/screenshots/screenshot-${Date.now()}.png`';
+            return [`await ${page}.screenshot({ path: ${file}, fullPage: true });`];
+        }
         case 'reload': return [`await ${page}.reload({ waitUntil: 'domcontentloaded' });`];
         case 'expectVisible': return [`await expect(${at(op.target)}).toBeVisible(${timeoutOpt(op.timeout)});`];
         case 'expectText': return [`await expect(${at(op.target)}).toContainText(${str(op.value)}${timeoutOpt(op.timeout, ', ')});`];

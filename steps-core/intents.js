@@ -14,6 +14,7 @@
 //   { op: 'waitFor', target, state: 'visible'|'hidden', timeout }
 //   { op: 'waitLoad', state: 'load'|'networkidle', timeout }    { op: 'waitUrl', regex, timeout }
 //   { op: 'sleep', ms }                             { op: 'reload' }
+//   { op: 'screenshot', name? }                     full-page PNG to test-results/screenshots/<name>.png
 //   { op: 'expectVisible'|'expectHidden', target, timeout? }    { op: 'expectUrl', regex }
 //   { op: 'expectText', target, value, timeout? }   target contains the text
 //   { op: 'goto', app, path }                       { op: 'switchApp', app } (may be followed by more ops)
@@ -255,6 +256,11 @@ const PHRASINGS = [
         usage: 'reload page',
         pattern: /^reload page$/i,
         build: () => [{ op: 'reload' }],
+    },
+    {
+        usage: 'I take a screenshot | take a screenshot "after login"   (full page, saved to test-results/screenshots/<name>.png; unnamed ones are numbered by time)',
+        pattern: /^(?:i )?(?:take|capture) (?:a |the )?(?:screenshot|ss)(?: (?:named|called|of))?(?: "([^"]*)")?$/i,
+        build: (m) => [{ op: 'screenshot', name: m[1] || '' }],
     },
     {
         usage: 'set {name} to unique "text" (digits appended, or placed at {unique})',
