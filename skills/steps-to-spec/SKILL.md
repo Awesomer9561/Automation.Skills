@@ -6,7 +6,7 @@ description: Generate a Playwright spec from plain-text steps in an automation r
 # steps-to-spec
 
 This skill drives `steps-to-specs`, the generator: an npm package each automation repo installs
-(`npm i -D steps-to-specs`). Its README covers the IR, packs, config and CLIs. (`$CORE` below is its folder in the
+(`npm i -D steps-to-specs`). Its README and `docs/reference.md` cover the IR, packs, config and CLIs. (`$CORE` below is its folder in the
 repo's `node_modules`; Step 0 finds it.)
 
 Teams that keep a clone of the shared `Automation.Skills` repo also have `projects/`: rules per project family and per
@@ -56,7 +56,7 @@ verified is a hypothesis.
 ## Setup (repo without `steps.config.js`)
 
 Say the repo is not set up and offer to add the `steps-to-specs` devDependency (`npm i -D steps-to-specs`) and the `gen`, `gen:list`, `gen:check`,
-`probe`, `gen:ids` scripts (see the package README), write `steps.config.js` (apps and their base-URL helpers from
+`probe`, `gen:ids` scripts (see the package README and `docs/reference.md`), write `steps.config.js` (apps and their base-URL helpers from
 the repo's env module), and run `npm install`. Don't improvise a generator.
 
 ## Workflow

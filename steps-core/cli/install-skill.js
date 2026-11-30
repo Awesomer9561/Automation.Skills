@@ -48,4 +48,4 @@ fs.rmSync(target, { recursive: true, force: true });
 fs.cpSync(source, target, { recursive: true });
 const { version } = require('../package.json');
 console.log(`installed ${NAME} (steps-to-specs ${version}) -> ${target}`);
-console.log('Next: in each automation repo, `npm i -D steps-to-specs`, add the scripts and steps.config.js (see the package README).');
+console.log('Next: in each automation repo, `npm i -D steps-to-specs`, add the scripts and steps.config.js (see the package README and docs/reference.md).');
