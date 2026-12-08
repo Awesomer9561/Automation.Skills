@@ -55,9 +55,12 @@ verified is a hypothesis.
 
 ## Setup (repo without `steps.config.js`)
 
-Say the repo is not set up and offer to add the `steps-to-specs` devDependency (`npm i -D steps-to-specs`) and the `gen`, `gen:list`, `gen:check`,
-`probe`, `gen:ids` scripts (see the package README and `docs/reference.md`), write `steps.config.js` (apps and their base-URL helpers from
-the repo's env module), and run `npm install`. Don't improvise a generator.
+Say the repo is not set up and offer to run `npx steps-to-specs init`. It installs steps-to-specs, `@playwright/test` and dotenv, adds the
+`gen`, `gen:list`, `gen:check`, `probe`, `gen:ids` scripts, and writes `steps.config.js`, `playwright.config.js` (if there is none),
+`.env.example`, the `.gitignore` entries and `steps/example.txt`, then downloads Chromium and installs this skill. It never overwrites an
+existing file or script. Run without a terminal it asks nothing and uses what it detects (`*_URL` variables in `.env*` and
+`playwright.config.*`, the family pack from `.crossrepo.json`), so pass what you know: `npx steps-to-specs init --yes --app admin=ADMIN_URL
+--app supplier=SUPPLIER_URL --default-app admin --skill project` (`--dry-run` first to show the user the plan). Don't improvise a generator.
 
 ## Workflow
 

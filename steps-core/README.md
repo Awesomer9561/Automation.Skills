@@ -13,39 +13,26 @@ take a screenshot
 Steps refer to fields and buttons by their label. The generator resolves each one to a recorded element id, so the spec
 doesn't depend on brittle selectors.
 
-## Install
-
-```bash
-npm i -D steps-to-specs
-npx steps-to-specs        # installs the steps-to-spec Claude skill to ~/.claude/skills (--project: ./.claude/skills)
-```
-
-Needs Node 18+ and `@playwright/test` >= 1.40.
-
 ## Set up a repo
 
-Add scripts to `package.json`:
+In the repo root:
 
-```jsonc
-"scripts": {
-  "gen": "steps-gen",
-  "gen:check": "steps-gen --check",
-  "probe": "steps-probe"
-}
+```bash
+npx steps-to-specs init
 ```
 
-Add a minimal `steps.config.js`:
+It asks for your apps (pre-filled from the `*_URL` variables in `.env`) and where to put the Claude skill, then:
 
-```js
-module.exports = {
-    apps: { web: { urlEnv: 'WEB_URL' } },   // env var holding the app's root URL
-    defaultApp: 'web',
-    packs: [],
-    helpers: {},
-};
-```
+- installs `steps-to-specs`, `@playwright/test` and `dotenv`, and downloads Chromium
+- adds the `gen`, `gen:list`, `gen:check`, `probe` and `gen:ids` scripts
+- writes `steps.config.js`, `playwright.config.js` (if missing), `.env.example`, `.gitignore` entries and `steps/example.txt`
+- installs the steps-to-spec skill to `./.claude/skills` or `~/.claude/skills`
 
-Then `npm run probe` to record the pages a steps file visits, and `npm run gen` to write the spec.
+It never overwrites an existing file or script, so it is safe to re-run. `--yes` skips the questions, `--dry-run` shows
+the plan, `--help` lists the rest.
+
+Then set the URL in `.env`, `npm run probe -- steps/example.txt` to record the pages, and
+`npm run gen -- steps/example.txt` to write the spec. Needs Node 18+.
 
 ## Commands
 
@@ -55,7 +42,8 @@ Then `npm run probe` to record the pages a steps file visits, and `npm run gen` 
 | `steps-probe` | Run steps against the live app and record pages |
 | `steps-ids` | List recorded element ids |
 | `steps-migrate` | Convert old recordings to the current format |
-| `steps-to-specs` | Install the Claude skill |
+| `steps-to-specs init` | Set up a repo |
+| `steps-to-specs` | Install or refresh the Claude skill (`--project` for `./.claude/skills`) |
 
 ## Docs
 
