@@ -61,6 +61,9 @@ Say the repo is not set up and offer to run `npx steps-to-specs init`. It instal
 existing file or script. Run without a terminal it asks nothing and uses what it detects (`*_URL` variables in `.env*` and
 `playwright.config.*`, the family pack from `.crossrepo.json`), so pass what you know: `npx steps-to-specs init --yes --app admin=ADMIN_URL
 --app supplier=SUPPLIER_URL --default-app admin --skill project` (`--dry-run` first to show the user the plan). Don't improvise a generator.
+Afterwards, before the first probe: the user copies `.env.example` to `.env` and fills in the URLs and any credentials the steps read
+(`set {x} to env NAME`; never read or print `.env*` yourself), and each app whose header shows the signed-in user gets
+`identity: ['#that-element']` in `steps.config.js` (find the element in the live page).
 
 ## Workflow
 
@@ -93,7 +96,7 @@ QA writes steps the way they read the screen; the generator turns them into an i
    reached are kept; `test-results/` has the screenshot, fix the step and re-run.
    - Check `npm run gen:ids -- <page or path>`: each page's path and headings should be the screen you expect.
    - Snapshots never store input values, link text or people's names (`identity` selectors in the config say where the
-     signed-in user's name is shown; see the package README). A new portal needs its `identity` set before the first probe.
+     signed-in user's name is shown; see "Privacy" in `$CORE/docs/reference.md`). A new portal needs its `identity` set before the first probe.
      Still skim new `knowledge/pages/*.json` for anything personal
      before it is committed.
 3. **Generate:** `npm run gen -- steps/<name>.txt`. Each label/text is resolved to the recorded id, on the page the

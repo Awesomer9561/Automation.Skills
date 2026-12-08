@@ -222,6 +222,16 @@ location, using what it detects as defaults, and adds only what is missing:
 
 Without a terminal (CI, or Claude running it) or with `--yes`, it asks nothing and takes the defaults.
 
+After init, before the first probe:
+
+- `.env`: copy `.env.example` and set each app's URL. Credentials go here too. `.env.example` only lists the URL
+  variables, so add the names your steps read with `set {x} to env NAME`.
+- `identity`: for each app whose header shows the signed-in user, set `apps.<name>.identity` (see
+  [privacy](#privacy-no-names-in-knowledge-files)).
+
+Then `npm run probe -- steps/<name>.txt`, `npm run gen -- steps/<name>.txt`, `npm run gen:check` and
+`npx playwright test`.
+
 By hand, the same setup is:
 
 ```bash
