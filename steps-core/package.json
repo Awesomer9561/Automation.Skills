@@ -1,7 +1,7 @@
 {
   "name": "steps-to-specs",
   "version": "0.2.5",
-  "description": "Plain-text steps -> IR -> Playwright spec, driven by the consuming repo's steps.config.js. Ships the steps-to-spec Claude skill.",
+  "description": "Write Playwright tests as plain-text steps: one command sets up a repo, a probe records the live pages, and the generator writes an id-only spec. Ships the steps-to-spec Claude skill.",
   "keywords": ["playwright", "test-generation", "claude-code", "claude-skill", "e2e"],
   "main": "index.js",
   "type": "commonjs",
