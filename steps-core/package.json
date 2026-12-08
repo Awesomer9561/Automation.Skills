@@ -1,6 +1,6 @@
 {
   "name": "steps-to-specs",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Write Playwright tests as plain-text steps: one command sets up a repo, a probe records the live pages, and the generator writes an id-only spec. Ships the steps-to-spec Claude skill.",
   "keywords": ["playwright", "test-generation", "claude-code", "claude-skill", "e2e"],
   "main": "index.js",
