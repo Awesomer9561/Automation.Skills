@@ -201,12 +201,31 @@ Generated specs import `steps-to-specs/runtime/...`:
 | `steps-probe` | Run steps against the live app and record pages. |
 | `steps-ids` | List recorded element ids. |
 | `steps-migrate` | Convert old recordings. |
-| `steps-to-specs` | Install the Claude skill (`--project` for `./.claude/skills`). |
+| `steps-to-specs init` | Set up a repo (see below). `--yes`, `--app name[=ENV_VAR]`, `--default-app`, `--skill project\|user\|none`, `--no-install`, `--no-browsers`, `--dry-run`. |
+| `steps-to-specs` | Install or refresh the Claude skill (`--project` for `./.claude/skills`). |
 
 ## Setting up a repo
 
+`npx steps-to-specs init` in the repo root does all of this. It asks for the apps, default app, family pack and skill
+location, using what it detects as defaults, and adds only what is missing:
+
+| Creates or updates | Contents |
+| --- | --- |
+| `package.json` | Created if missing. The scripts below; existing scripts with the same name are kept and reported. |
+| dependencies | `steps-to-specs`, `@playwright/test` (dev) and `dotenv` (generated specs load `.env` with it), via npm, yarn or pnpm by lockfile. Then `playwright install chromium`. |
+| `steps.config.js` | Only if missing. Apps, default app, and the family pack (with its helpers) when `.crossrepo.json` names a project and `../Automation.Skills` has it. |
+| `playwright.config.js` | Only if no `playwright.config.*`. Loads `.env`, `testDir: './tests'`, Desktop Chrome. `.mjs` in an ESM package. |
+| `.env.example` | Created, or the missing URL variables appended. |
+| `.gitignore` | `node_modules/`, `.env`, `test-results/`, `playwright-report/`, the ledger and the probe's temporary files, unless already ignored (checked with `git check-ignore`). |
+| `steps/example.txt` | Only when `steps/` is empty: opens the default app and takes a screenshot. |
+| the skill | `./.claude/skills/steps-to-spec` or `~/.claude/skills/steps-to-spec`. |
+
+Without a terminal (CI, or Claude running it) or with `--yes`, it asks nothing and takes the defaults.
+
+By hand, the same setup is:
+
 ```bash
-npm i -D steps-to-specs
+npm i -D steps-to-specs @playwright/test && npm i dotenv
 npx steps-to-specs            # copies the steps-to-spec skill to ~/.claude/skills (--project: ./.claude/skills)
 ```
 

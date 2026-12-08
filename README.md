@@ -42,47 +42,46 @@ projects/
 
 Generic behaviour goes in the skill or `steps-core`; anything true only for one product goes under `projects/`.
 
-## Install
+## Set up a repo
 
-No clone needed. Either way you get the `steps-to-spec` skill; the generator is the npm package.
+No clone needed. In the root of any automation repo (new or existing):
 
 ```bash
-# A) npm: the package plus a one-line skill installer (macOS, Linux, Windows; copies, no symlinks)
-npm i -D steps-to-specs        # in each automation repo
-npx steps-to-specs             # installs the skill to ~/.claude/skills  (add --project for ./.claude/skills)
+npx steps-to-specs init
+```
 
-# B) Claude Code plugin marketplace (skill only; still `npm i -D steps-to-specs` in each repo)
+It detects what it can, asks a few questions with those as defaults, shows the plan and applies it:
+
+| Asks | Default |
+| --- | --- |
+| Apps (`name=ENV_VAR`), the portals a steps file opens | The `*_URL` variables in `.env*` and `playwright.config.*` (`ADMIN_URL` -> `admin`) |
+| Default app | The app whose variable `playwright.config`'s `baseURL` reads |
+| Load the family pack | Yes, when `.crossrepo.json` names a project and `../Automation.Skills` has its pack |
+| Where the Claude skill goes | `./.claude/skills` (committed, so teammates get it); or `~/.claude/skills`; or skip |
+
+Then it installs `steps-to-specs`, `@playwright/test` and `dotenv` (with the repo's npm, yarn or pnpm), adds the `gen`,
+`gen:list`, `gen:check`, `probe` and `gen:ids` scripts, writes `steps.config.js`, `playwright.config.js` (if missing),
+`.env.example`, the `.gitignore` entries and `steps/example.txt`, downloads Chromium and installs the skill. Existing
+files and scripts are never overwritten, so re-running is safe and only fills gaps.
+
+```bash
+npx steps-to-specs init --dry-run                     # show the plan, change nothing
+npx steps-to-specs init --yes --app admin=ADMIN_URL   # no questions (also the behaviour without a terminal, e.g. CI)
+npx steps-to-specs init --help                        # --default-app, --skill project|user|none, --no-install, --no-browsers
+```
+
+After that: set the URLs in `.env`, `npm run probe -- steps/example.txt`, `npm run gen -- steps/example.txt`. See the
+[reference](steps-core/docs/reference.md) for the rest of the config.
+
+The skill alone is also on the Claude Code plugin marketplace:
+
+```bash
 /plugin marketplace add Awesomer9561/Automation.Skills
 /plugin install steps-to-spec@automation-skills
 ```
 
 Needs Node 18+ and Git. Everything runs on Node, so the same `npm run` scripts work in PowerShell, cmd, Git Bash and
 zsh. A `.gitattributes` keeps files LF and `gen:check` ignores CRLF, so specs generated on one OS verify on the other.
-
-## Set up a repo
-
-Add scripts to `package.json`:
-
-```jsonc
-"scripts": {
-  "gen": "steps-gen",
-  "gen:check": "steps-gen --check",
-  "probe": "steps-probe"
-}
-```
-
-Add a minimal `steps.config.js`:
-
-```js
-module.exports = {
-    apps: { web: { urlEnv: 'WEB_URL' } },   // env var holding the app's root URL
-    defaultApp: 'web',
-    packs: [],
-    helpers: {},
-};
-```
-
-Then `npm install`, `npm run probe`, `npm run gen`. See the [reference](steps-core/docs/reference.md) for the rest of the config.
 
 ## Contributing
 
